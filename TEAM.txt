@@ -1,0 +1,24 @@
+// File with team details and who did which part of the code
+SECTION:       S01 , S02
+
+ZIP_FILE:      CS213_A3_Part1_S01_S02_20251012_ID2_ID3_ID4.zip
+
+ID1:           20251012
+NAME1:         Ahmed Khaled Ahmed Ebrahim
+FILES1:        MisereXO , DiamondXO 
+
+ID2:           20250002
+NAME2:         Full Name
+FILES2:        CPU.h, CPU.cpp
+
+ID3:           20250003
+NAME3:         Full Name
+FILES3:        Machine.h, Machine.cpp
+
+ID4:           20250004
+NAME4:         Full Name
+FILES4:        A2-S05-IDs.cpp
+
+GITHUB:        https://github.com/...
+VIDEO_DESIGN:  https://youtube.com/...
+VIDEO_GUI:     https://youtube.com/...   (leave blank if no GUI)
