@@ -6,4 +6,10 @@
 ## 🗃️ Log
 ### FourByFour_XO
 * **Building the FourByFour_XO.cpp file | v1.0.0 | 12/11/2026**
-* **Adding the FourByFour_XO.h file - The prototype | v1.0.0 | 12/10/2026** 
+* **Adding the FourByFour_XO.h file - The prototype | v1.0.0 | 12/10/2026<br>**
+
+### Pyramid_XO
+* **Adding the FourByFourBoard class defination only in FourByFour_XO.h file | v1.0.0 | 12/12/2026**
+
+### StandardConsoleUI
+* **Adding the StandardConsoleUI class defination only in StandardConsoleUI.h file | v1.0.0 | 12/12/2026**
