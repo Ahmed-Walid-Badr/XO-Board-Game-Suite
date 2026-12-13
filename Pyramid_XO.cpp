@@ -45,7 +45,9 @@ bool PyramidBoard::is_win(const Player<char>& player) const
 
     if (board[0][2] == symbol && board[1][2] == symbol && board[2][2] == symbol) return true;
 
-    if (board[0][2] == symbol && (board[1][1] == symbol || board[1][3] == symbol) && (board[2][0] == symbol || board[2][4] == symbol)) return true;
+    if (board[1][1] == symbol && board[1][2] == symbol && board[1][3] == symbol) return true;
+
+    if ((board[0][2] == symbol && board[1][1] == symbol && board[2][0] == symbol) || (board[0][2] == symbol && board[1][3] == symbol && board[2][4] == symbol)) return true;
 
     return false;
 }

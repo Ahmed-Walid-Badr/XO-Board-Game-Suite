@@ -5,11 +5,21 @@
 
 ## 🗃️ Log
 ### FourByFour_XO
+* **Adding the AI Player | v1.1.0 | 12/13/2026**
 * **Building the FourByFour_XO.cpp file | v1.0.0 | 12/11/2026**
 * **Adding the FourByFour_XO.h file - The prototype | v1.0.0 | 12/10/2026<br>**
 
 ### Pyramid_XO
-* **Adding the FourByFourBoard class defination only in FourByFour_XO.h file | v1.0.0 | 12/12/2026**
+* **Fixing the winning logic not toggling the win on a winning pattern | v1.0.1 | 12/13/2026**
+* **Adding the PyramidBoard class defination only in Pyramid_XO.h file | v1.0.0 | 12/12/2026**
 
 ### StandardConsoleUI
+* **Adding the AI Player option | v1.1.0 | 12/13/2026**
 * **Adding the StandardConsoleUI class defination only in StandardConsoleUI.h file | v1.0.0 | 12/12/2026**
+
+### MinMaxPlayer
+* **Building the Class with alphabeta minmaxing & evaluate - "AI tools used mainly here"| v1.0.0 | 12/13/2026**
+
+### Menu
+* **Adding the main menu for SteamOX | v1.0.0 | 12/13/2026**
+

@@ -1,4 +1,5 @@
 #include "StandardConsoleUI.h"
+#include "MinMaxPlayer.h"
 
 StandardConsoleUI::StandardConsoleUI(int rows, int cols, char s1, char s2) : rows(rows), cols(cols), sym1(s1), sym2(s2){}
 
@@ -27,10 +28,11 @@ array<shared_ptr<Player<char>>, 2> StandardConsoleUI::setup_players()
             }
             
 
-            // case PlayerType::AI:
-            // {
-            //     return make_shared<>();
-            // }
+            case PlayerType::AI:
+            {
+                char opp_symbol = (symbol == sym1) ? sym2 : sym1;
+                return make_shared<MinMaxPlayer<char>>(name, symbol, opp_symbol );
+            }
             
         }
     };
