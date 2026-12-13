@@ -1,4 +1,5 @@
 #include "FourByFour_XO.h"
+#include "MinMaxPlayer.h"
 
 //=================== FourByFourBoard ===================
 
@@ -111,10 +112,11 @@ array<shared_ptr<Player<char>>, 2> FourByFourConsoleUI::setup_players()
                 return make_shared<RandomPlayer<char>> (name, symbol);
             }
 
-            // case PlayerType::AI:
-            // {
-            //     return make_shared<> ();
-            // }
+            case PlayerType::AI:
+            {
+                char opp_symbol = (symbol == 'X') ? 'O' : 'X';
+                return make_shared<MinMaxPlayer<char>> (name, symbol, opp_symbol);
+            }
 
         }
     };
@@ -127,7 +129,7 @@ array<shared_ptr<Player<char>>, 2> FourByFourConsoleUI::setup_players()
 optional <Move<char>> FourByFourConsoleUI::get_human_move(const Player<char>& player)
 {
     int current_x, current_y, target_x, target_y;
-    cout<<'\n'<<player.get_name()<<" ("<<player.get_symbol()<<")'s turn. Enter the row (x) and column (y) of the piece to move : ";
+    cout<<'\n'<<player.get_name()<<" ("<<player.get_symbol()<<")'s turn. Enter the row (x) and column (y) of the piece to move: ";
     while (!(std::cin >> current_x >> current_y) || current_x < 0 || current_x > 3 || current_y < 0 || current_y > 3) {
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
