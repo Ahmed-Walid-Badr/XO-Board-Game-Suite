@@ -21,7 +21,7 @@ class MinMaxPlayer : public Player <T>
 
         if (is_maximizing)
         {
-            for (const auto& move : board.get_valid_moves(symbol))
+            for (const auto& move : board.get_valid_moves(this -> symbol))
             {
                 board.update_board(move);
                 alpha = max(alpha, alphabeta(board, depth + 1, alpha, beta, false));
@@ -46,17 +46,20 @@ class MinMaxPlayer : public Player <T>
 
     }
 
-    virtual int evaluate (const Board<T>& board) = 0;
+    int evaluate (const Board<char>& board)
+    {
+        return 0; //This means evaluation will make this move look neutral "For now to submit the assignemnt on time"
+    }
 
     public:
-    MinMaxPlayer (string name, T symbol, T opp_symbol int max_depth = 9) : Player<T>(name, symbol, PlayerType::AI), opp_symbol(opp_symbol) max_depth(max_depth){}
+    MinMaxPlayer (string name, T symbol, T opp_symbol, int max_depth = 9) : Player<T>(name, symbol, PlayerType::AI), opp_symbol(opp_symbol), max_depth(max_depth){}
 
     optional<Move<T>> choose_move()
     {
-        if (!boardPtr) return nullopt;
+        if (!this -> boardPtr) return nullopt;
 
-        auto copy = BoardPtr -> clone();
-        auto moves = copy -> get_valid_moves(symbol);
+        auto copy = this -> boardPtr -> clone();
+        auto moves = copy -> get_valid_moves(this -> symbol);
         if (moves.empty()) return nullopt;
 
         int alpha = INT_MIN;

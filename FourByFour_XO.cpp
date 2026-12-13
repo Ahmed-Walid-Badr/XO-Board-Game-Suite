@@ -1,4 +1,5 @@
 #include "FourByFour_XO.h"
+#include "MinMaxPlayer.h"
 
 //=================== FourByFourBoard ===================
 
@@ -111,10 +112,11 @@ array<shared_ptr<Player<char>>, 2> FourByFourConsoleUI::setup_players()
                 return make_shared<RandomPlayer<char>> (name, symbol);
             }
 
-            // case PlayerType::AI:
-            // {
-            //     return make_shared<> ();
-            // }
+            case PlayerType::AI:
+            {
+                char opp_symbol = (symbol == 'X') ? 'O' : 'X';
+                return make_shared<MinMaxPlayer<char>> (name, symbol, opp_symbol);
+            }
 
         }
     };
