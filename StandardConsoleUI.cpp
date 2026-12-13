@@ -31,7 +31,7 @@ array<shared_ptr<Player<char>>, 2> StandardConsoleUI::setup_players()
             case PlayerType::AI:
             {
                 char opp_symbol = (symbol == sym1) ? sym2 : sym1;
-                return make_shared<MinMaxPlayer<char>>(name, symbol, opp_symbol );
+                return make_shared<MinMaxPlayer<char>>(name, symbol, opp_symbol, 4);
             }
             
         }

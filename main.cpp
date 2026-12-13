@@ -1,4 +1,7 @@
 #include "StandardConsoleUI.h"
+#include "SUS_XO.h"
+#include "Four_XO.h"
+#include "Obstacle_XO.h"
 #include "FourByFour_XO.h"
 #include "Pyramid_XO.h"
 
@@ -69,17 +72,24 @@ int main ()
         
         if (choice == 0)
         {
-            cout << "Exiting SteamXO...Goodbye!\n";
+            cout << "Exiting SteamOX...Goodbye!\n";
             return 0;
         }
 
         switch (choice)
         {
-            // case 1:
-            // {
-            //    play_game<SUSBoard, SUSConsoleUI> ();
-            //    break;
-            // }
+            case 1:
+            {
+               play_game<SUSBoard> (3, 3, 'S', 'U');
+               break;
+            }
+
+            case 2:
+            {
+               play_game<FourBoard, FourConsoleUI> ();
+               break;
+            }
+
             case 7:
             {
                 play_game<FourByFourBoard, FourByFourConsoleUI> ();
@@ -91,6 +101,13 @@ int main ()
                 play_game<PyramidBoard>(3, 5, 'X', 'O');
                 break;
             }
+
+            case 10:
+            {
+               play_game<ObstaclesBoard> (6, 6, 'X', 'O');
+               break;
+            }
+
             default:
             {
                 cout << "Invalid Choice\n";
