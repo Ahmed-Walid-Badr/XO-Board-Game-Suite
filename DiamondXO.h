@@ -7,6 +7,7 @@ class DiamondBoard : public bgf:: Board <char>
 private:
     static constexpr char BLANK = ' ';
     static constexpr char INVALID = '#';
+    static constexpr int PLAYABLE_CELLS = 25 ;
 
     bool is_valid_cell ( int Row , int Colm ) const ;
     bool check_winning_cond_ ( char symbol ) const ;
