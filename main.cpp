@@ -5,6 +5,7 @@
 #include "MisereXO.h"
 #include "DiamondXO.h"
 #include "FourByFour_XO.h"
+#include "Memory_XO.h"
 #include "Pyramid_XO.h"
 
 template <typename T, typename M>
@@ -119,6 +120,12 @@ int main ()
             case 10:
             {
                play_game<ObstaclesBoard> (6, 6, 'X', 'O');
+               break;
+            }
+
+            case 13:
+            {
+               play_game<MemoryBoard> (3, 3, 'X', 'O');
                break;
             }
 

@@ -24,4 +24,6 @@ add_executable(XO_Board_Game_Suite
         # DiamondXO.cpp
         # DiamondXO.h
         MisereXO.cpp
-        MisereXO.h)
+        MisereXO.h
+        Memory_XO.h
+        Memory_XO.cpp)
