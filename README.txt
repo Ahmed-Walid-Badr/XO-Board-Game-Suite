@@ -1,51 +1,21 @@
-================================================================================
-          FACULTY OF COMPUTING AND ARTIFICIAL INTELLIGENCE ( FCAI )
-                             CAIRO UNIVERSITY
-                   CS213 - OBJECT-ORIENTED PROGRAMMING
-                       ASSIGNMENT 3 ( PART 2 )
-                         ACADEMIC YEAR: 2026 ( 15 DEC 2026 )
-================================================================================
+Four game implementation using the supplied BoardGame_Framework.h
 
-PROJECT OVERVIEW
-----------------
-An interactive desktop  built in C++ using Qt GUI.
+Games:
+1. SUS: 3x3 board. S and U players receive a point for each S-U-S line completed by their move. The higher score wins when the board is full.
+2. Four-in-a-row: 6x7 board. A move selects a column and the mark falls to the lowest empty cell. Four consecutive marks horizontally, vertically, or diagonally win.
+3. Obstacles Tic-Tac-Toe: 6x6 board. After every complete round, meaning one move by each player, two random empty cells become permanent obstacles marked with #. Four consecutive marks horizontally, vertically, or diagonally win. If no empty cells remain and nobody has won, the game is a draw.
+4. Memory Tic-Tac-Toe: 3x3 board. Every mark is hidden (shown as ?) as soon as it is placed, so players must remember where everyone played. Three of your own marks in a row (horizontal, vertical, diagonal) wins. If the board fills with no winner it is a draw. All real marks are revealed when the game ends. The Smart AI plays fair: it can forget each mark with a 15% chance.
 
+Files:
+- Games.h
+- Games.cpp
+- ConsoleMain.cpp
+- WindowsGUI.cpp
 
-SUPERVISOR
-----------
-Dr. Mohammad El-Ramly
+Build:
+- Keep the original BoardGame_Framework.h unchanged in the same project folder.
+- Use C++17.
+- Console build: compile Games.cpp and ConsoleMain.cpp.
+- Windows GUI build: compile Games.cpp and WindowsGUI.cpp as a Windows application and link the standard Windows libraries.
 
-TEAM MEMBERS & CONTRIBUTIONS
-----------------------------
-1. Ahmed Khaled Ahmed Ebrahim  ( ID: 20251012 ) - Team Leader
-
-   - Games: 5. Misère Tic Tac Toe , 6. Diamond Tic Tac Toe
-   - Code Files: MisereXO.h , MisereXO , DiamondXO.h , DiamondXO.cpp.h
-
-2. Ahmed Walid Badr ( ID: 20251035 ) - Member
-
-   - Games: 7.  Tic Tac Toe , 8. Tic Tac Toe
-   - Code Files:
-
-3. Ziad Mohamed El-Desouky ( ID: 20251490 ) - Member
-
-   - Games: 3.  Tic Tac Toe , 4.  Tic Tac Toe
-   - Code Files:
-
-4. Yousif Mohamed Naeim ( ID: 20240712 ) - Member
-
-   - Games: 1.  Tic Tac Toe , 2.  Tic Tac Toe
-   - Code Files:
-
-* Shared Work: GUI development (GUI.cpp), menu integration
-  side-by-side view, and overall project integration were built collaboratively.
-
-DEVELOPMENT ENVIRONMENT & TOOLS USED
--------------------------------------
-- Programming Language : C++ (C++17 standard)
-- GUI Framework        : Qt 5 or Qt 6 (QtWidgets module)
-- Compiler             : GCC / MinGW (v12.2+) or MSVC / Clang
-- IDEs / Build Tools   : CLion / Qt Creator / CMake
-- Games I/O Library    : BoardGame_Framework.h
-- Version Control      : Git & GitHub
-- Communication        : WhatsApp Group + Google Meeting ( Helping each other )
+Each console game lets each player choose Human, Random Computer, or Smart AI. The Windows GUI includes Human vs Smart AI and two-human modes for all three games.
