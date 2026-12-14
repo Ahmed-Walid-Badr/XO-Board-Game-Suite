@@ -12,7 +12,10 @@ DiamondBoard::DiamondBoard() : bgf::Board <char> ( 7 , 7 , BLANK )
         for ( int j = 0 ; j < 7 ; j++ )
         {
             if ( std:: abs ( i - 3 ) + std::abs ( j - 3 ) > 3 )
+            {
                 board [i][j] = INVALID ;
+            }
+                
         }
     }
 }

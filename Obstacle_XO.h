@@ -8,6 +8,7 @@ class ObstaclesBoard : public bgf::Board<char> {
     std::vector<std::pair<int, int>> last_change;
     bool has_four(char symbol) const;
     void add_random_obstacles();
+    bool is_simulating = false;
 public:
     ObstaclesBoard();
     bool update_board(const bgf::Move<char>& move) override;

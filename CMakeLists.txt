@@ -14,4 +14,14 @@ add_executable(XO_Board_Game_Suite
         Pyramid_XO.h
         StandardConsoleUI.cpp
         StandardConsoleUI.h
-        MinMaxPlayer.h)
+        MinMaxPlayer.h
+        Four_XO.cpp
+        Four_XO.h
+        Obstacle_XO.cpp
+        Obstacle_XO.h
+        SUS_XO.cpp
+        SUS_XO.h
+        # DiamondXO.cpp
+        # DiamondXO.h
+        MisereXO.cpp
+        MisereXO.h)

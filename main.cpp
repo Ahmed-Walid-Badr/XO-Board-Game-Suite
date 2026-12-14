@@ -2,6 +2,8 @@
 #include "SUS_XO.h"
 #include "Four_XO.h"
 #include "Obstacle_XO.h"
+#include "MisereXO.h"
+#include "DiamondXO.h"
 #include "FourByFour_XO.h"
 #include "Pyramid_XO.h"
 
@@ -89,6 +91,18 @@ int main ()
                play_game<FourBoard, FourConsoleUI> ();
                break;
             }
+
+            case 5:
+            {
+               play_game<XOBoard> (3, 3, 'X', 'O');
+               break;
+            }
+
+            // case 6:
+            // {
+            //    play_game<DiamondBoard> (7, 7, 'X', 'O');
+            //    break;
+            // }
 
             case 7:
             {

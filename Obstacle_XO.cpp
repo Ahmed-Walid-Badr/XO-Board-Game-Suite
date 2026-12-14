@@ -36,7 +36,7 @@ bool ObstaclesBoard::update_board(const bgf::Move<char>& move) {
     board[r][c] = symbol;
     last_change.emplace_back(r, c);
     ++n_moves;
-    if (n_moves % 2 == 0) add_random_obstacles();
+    if (n_moves % 2 == 0 && !is_simulating) add_random_obstacles();
     obstacle_history.push_back(last_change);
     return true;
 }
@@ -88,7 +88,9 @@ bool ObstaclesBoard::is_draw(const bgf::Player<char>&) const {
 }
 
 std::unique_ptr<bgf::Board<char>> ObstaclesBoard::clone() const {
-    return std::make_unique<ObstaclesBoard>(*this);
+    std::unique_ptr<ObstaclesBoard> copy = std::make_unique<ObstaclesBoard>(*this);
+    copy -> is_simulating = true;
+    return copy;
 }
 
 std::vector<bgf::Move<char>> ObstaclesBoard::get_valid_moves(char symbol) const {
