@@ -38,11 +38,74 @@ bool DiamondBoard::update_board(const bgf::Move<char>& move)
 }
 
 
+bool DiamondBoard::check_winning_cond_(char symbol) const
+{
+    static const int dx [4] = { 0 , 1 , 1 , 1 } ;
+    static const int dy [4] = { 1 , 0 , 1 , -1 } ;
 
+    bool has3 [4] = { false , false , false , false };
+    bool has4 [4] = { false , false , false , false };
 
+    for ( int i = 0 ; i < rows ; i++ )
+    {
+        for ( int j = 0 ; j < columns ; j++ )
+        {
+            for ( int d = 0 ; d < 4 ; d++ )
+            {
+                int len = 0 ;
+                int x = i , y = j ;
+                while ( len < 4 && in_bounds ( x , y ) && board [x][y] == symbol )
+                {
+                    len++ ;
+                    x += dx [d] ;
+                    y += dy [d] ;
+                }
+                if ( len >= 3 ) has3 [d] = true ;
+                if ( len >= 4 ) has4 [d] = true ;
+            }
+            for ( int a = 0 ; a < 4 ; a++ )
+            {
+                for ( int b = 0 ; b < 4 ; b++ )
+                {
+                    if ( a != b && has3 [b] && has4 [a] )
+                        return true ;
+                }
+            }
+        }
+    }
+}
 
+bool DiamondBoard::is_win(const bgf::Player<char>& player) const
+{
+    return  check_winning_cond_ ( player.get_symbol () );
+}
 
+bool DiamondBoard::is_draw(const bgf::Player<char>& player) const
+{
+    return n_moves == PLAYABLE_CELLS && !check_winning_cond_ ( player.get_symbol () )
+}
 
+std::vector<bgf::Move<char>> DiamondBoard::get_valid_moves(char symbol) const
+{
+    std::vector<bgf::Move<char>> moves ;
+    for ( int i = 0 ; i < rows ; i++ )
+        for ( int j = 0 ; j < columns ; j++ )
+        if ( board [i][j] == BLANK )
+            moves.emplace_back ( i , j , symbol ) ;
+    return moves ;
+}
+
+std::vector<bgf::Move<char>> DiamondBoard::get_display_matrix () const ;
+{
+    auto m = board ;
+
+    for ( auto & row : m )
+        for ( auto & c : row )
+            if ( c == INVALID )
+                c = ' ' ;
+
+    return m ; 
+}
 
 DiamondUI::DiamondUI ()
     : bgf::ConsoleUI <char> (3) {
