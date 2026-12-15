@@ -56,6 +56,10 @@ std::unique_ptr<bgf::Board<char>> DiamondBoard::clone() const {
 }
 
 
+
+
+
+
 bool DiamondBoard::check_winning_cond_(char symbol) const
 {
     static const int dx [4] = { 0 , 1 , 1 , 1 } ;
