@@ -13,4 +13,9 @@ add_executable(XO_Board_Game_Suite
         UltimateBoard.cpp
         main.cpp
         InfinityBoard.h
+        StandardConsoleUI.h
+        StandardConsoleUI.cpp
+        WordBoard.h
+        WordConsoleUI.h
+        WordConsoleUI.cpp
 )
