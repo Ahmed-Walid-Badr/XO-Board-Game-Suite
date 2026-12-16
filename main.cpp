@@ -7,6 +7,7 @@
 #include "FourByFour_XO.h"
 #include "Memory_XO.h"
 #include "Pyramid_XO.h"
+#include "XO_Game.h"
 
 template <typename T, typename M>
 void play_game ()
@@ -65,6 +66,8 @@ int main ()
         << "||     12. Ultimate Tic-Tac-Toe      ||\n"
         << "||                                   ||\n"
         << "||     13. Memory Tic-Tac-Toe        ||\n"
+        << "||                                   ||\n"
+        << "||     14. Normal Tic-Tac-Toe        ||\n"
         << "||                                   ||\n"
         << "||     0.    Exit SteamOX            ||\n"
         << "=======================================\n\n"
@@ -126,6 +129,12 @@ int main ()
             case 13:
             {
                play_game<MemoryBoard> (3, 3, 'X', 'O');
+               break;
+            }
+
+            case 14:
+            {
+               play_game<XOBoard> (3, 3, 'X', 'O');
                break;
             }
 
