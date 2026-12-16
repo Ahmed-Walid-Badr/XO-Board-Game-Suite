@@ -1,48 +1,143 @@
-#include "BoardGame_Framework.h"
-#include "FiveByFiveBoard.h"
-#include "InfinityBoard.h"
 #include "StandardConsoleUI.h"
-#include "UltimateBoard.h"
-#include "WordBoard.h"
-#include "WordConsoleUI.h"
-#include <iostream>
-#include <limits>
-#include <memory>
+#include "SUS_XO.h"
+#include "Four_XO.h"
+#include "Obstacle_XO.h"
+#include "MisereXO.h"
+#include "DiamondXO.h"
+#include "FourByFour_XO.h"
+#include "Memory_XO.h"
+#include "Pyramid_XO.h"
 
-int main() {
-    std::cout << "Choose game:\n"
-              << "1. Infinity (3x3)\n"
-              << "2. Five-by-Five (5x5)\n"
-              << "3. Ultimate (9x9)\n"
-              << "4. Word (3x3)\n> ";
+template <typename T, typename M>
+void play_game ()
+{
+    auto board = make_shared <T> ();
+    auto ui = make_shared <M> ();
+    auto players = ui -> setup_players();
+    GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
-    int choice = 1;
-    while (!(std::cin >> choice) || choice < 1 || choice > 4) {
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        std::cout << "Enter 1 to 4: ";
+template < typename T>
+void play_game (int rows, int cols, char sym1, char sym2)
+{
+    auto board = make_shared <T> ();
+    auto ui = make_shared <StandardConsoleUI> (rows, cols, sym1, sym2);
+    auto players = ui -> setup_players();
+    GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+
+
+
+
+int main ()
+{
+    while(true)
+    {
+        cout
+        << "=======================================\n"
+        << "||              STEAMOX              ||\n"
+        << "=======================================\n"
+        << "||     1.  SUS Tic-Tac-Toe           ||\n"           
+        << "||                                   ||\n"
+        << "||     2.  Four-in-a-Row Tic-Tac-Toe ||\n"
+        << "||                                   ||\n"
+        << "||     3.  Five-by-Five Tic-Tac-Toe  ||\n"
+        << "||                                   ||\n"
+        << "||     4.  Word Tic-Tac-Toe          ||\n"
+        << "||                                   ||\n"
+        << "||     5.  Misere Tic-Tac-Toe        ||\n"
+        << "||                                   ||\n"
+        << "||     6.  Diamond Tic-Tac-Toe       ||\n"
+        << "||                                   ||\n"    
+        << "||     7.  Four-by-Four Tic-Tac-Toe  ||\n"
+        << "||                                   ||\n"
+        << "||     8.  Pyramid Tic-Tac-Toe       ||\n"
+        << "||                                   ||\n"
+        << "||     9.  Numerical Tic-Tac-Toe     ||\n"
+        << "||                                   ||\n"
+        << "||     10. Obstacles Tic-Tac-Toe     ||\n"
+        << "||                                   ||\n"
+        << "||     11. Infinity Tic-Tac-Toe      ||\n"
+        << "||                                   ||\n"
+        << "||     12. Ultimate Tic-Tac-Toe      ||\n"
+        << "||                                   ||\n"
+        << "||     13. Memory Tic-Tac-Toe        ||\n"
+        << "||                                   ||\n"
+        << "||     0.    Exit SteamOX            ||\n"
+        << "=======================================\n\n"
+        <<"Choose a game mode: ";
+        int choice;
+        cin >> choice;
+        cout<<'\n';
+        
+        if (choice == 0)
+        {
+            cout << "Exiting SteamOX...Goodbye!\n";
+            return 0;
+        }
+
+        switch (choice)
+        {
+            case 1:
+            {
+               play_game<SUSBoard> (3, 3, 'S', 'U');
+               break;
+            }
+
+            case 2:
+            {
+               play_game<FourBoard, FourConsoleUI> ();
+               break;
+            }
+
+            case 5:
+            {
+               play_game<XOBoard> (3, 3, 'X', 'O');
+               break;
+            }
+
+            // case 6:
+            // {
+            //    play_game<DiamondBoard> (7, 7, 'X', 'O');
+            //    break;
+            // }
+
+            case 7:
+            {
+                play_game<FourByFourBoard, FourByFourConsoleUI> ();
+                break;
+            }
+
+            case 8:
+            {
+                play_game<PyramidBoard>(3, 5, 'X', 'O');
+                break;
+            }
+
+            case 10:
+            {
+               play_game<ObstaclesBoard> (6, 6, 'X', 'O');
+               break;
+            }
+
+            case 13:
+            {
+               play_game<MemoryBoard> (3, 3, 'X', 'O');
+               break;
+            }
+
+            default:
+            {
+                cout << "Invalid Choice\n";
+                continue;
+            }
+        }
     }
+    
 
-    std::shared_ptr<bgf::Board<char>> board;
-    std::shared_ptr<bgf::UI<char>> ui;
 
-    if (choice == 1) {
-        board = std::make_shared<InfinityBoard>();
-        ui = std::make_shared<StandardConsoleUI>(3);
-    } else if (choice == 2) {
-        board = std::make_shared<FiveByFiveBoard>();
-        ui = std::make_shared<StandardConsoleUI>(3);
-    } else if (choice == 3) {
-        board = std::make_shared<UltimateBoard>();
-        ui = std::make_shared<StandardConsoleUI>(3);
-    } else {
-        board = std::make_shared<WordBoard>("dic.txt");
-        ui = std::make_shared<WordConsoleUI>(3);
-    }
-
-    auto players = ui->setup_players();
-    bgf::GameEngine<char> engine(board, players, ui);
-    engine.run();
-
-    return 0;
+    
 }

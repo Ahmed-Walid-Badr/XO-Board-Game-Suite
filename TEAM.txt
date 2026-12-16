@@ -1,0 +1,23 @@
+// File with team details and who did which part of the code
+SECTION :       S01 , S02  Eng.Mennat Allah
+
+ZIP_FILE:      A3_S01_S02_Part2_Eng.MennatAllah_20251012_20251035_20250256_20240712.zip
+
+ID1:           20251012
+NAME1:         Ahmed Khaled Ahmed Ebrahim ( Leader )
+FILES1:        MisereXO.h , MisereXO , DiamondXO.h , DiamondXO.cpp
+
+ID2:           20251035
+NAME2:         Ahmed Walid Badr
+FILES2:
+
+ID3:           20250256
+NAME3:         Ziad Mohamed El-Desouky
+FILES3:
+
+ID4:           20240712
+NAME4:         Yousif Mohamed Naeim
+FILES4:
+
+GITHUB:        https://github.com/...
+VIDEO_GUI:     https://youtube.com/...

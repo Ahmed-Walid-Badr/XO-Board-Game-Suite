@@ -1,21 +1,29 @@
-cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 4.1)
 project(XO_Board_Game_Suite)
 
 set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+include_directories(.)
 
 add_executable(XO_Board_Game_Suite
         main.cpp
-        FiveByFiveBoard.cpp
-        InfinityBoard.cpp
-        UltimateBoard.cpp
-        WordBoard.cpp
-        UltimateBoard.cpp
-        main.cpp
-        InfinityBoard.h
-        StandardConsoleUI.h
+        BoardGame_Framework.h
+        FourByFour_XO.cpp
+        FourByFour_XO.h
+        Pyramid_XO.cpp
+        Pyramid_XO.h
         StandardConsoleUI.cpp
-        WordBoard.h
-        WordConsoleUI.h
-        WordConsoleUI.cpp
-)
+        StandardConsoleUI.h
+        MinMaxPlayer.h
+        Four_XO.cpp
+        Four_XO.h
+        Obstacle_XO.cpp
+        Obstacle_XO.h
+        SUS_XO.cpp
+        SUS_XO.h
+        # DiamondXO.cpp
+        # DiamondXO.h
+        MisereXO.cpp
+        MisereXO.h
+        Memory_XO.h
+        Memory_XO.cpp)

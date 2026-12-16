@@ -1,18 +1,20 @@
-#ifndef STANDARD_CONSOLE_UI_H
-#define STANDARD_CONSOLE_UI_H
-
+#ifndef STANDARDCONSOLEUI_H
+#define STANDARDCONSOLEUI_H
 #include "BoardGame_Framework.h"
-#include <array>
-#include <memory>
-#include <optional>
-#include <string>
+using namespace std;
+using namespace bgf;
 
-class StandardConsoleUI : public bgf::ConsoleUI<char> {
-public:
-    explicit StandardConsoleUI(int width = 3);
+class StandardConsoleUI : public ConsoleUI<char>
+{
+    int rows;
+    int cols;
+    char sym1;
+    char sym2;
 
-    std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;
-    std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override;
+    public:
+    StandardConsoleUI(int rows, int cols, char s1 = 'X', char s2 = 'O');
+    array<shared_ptr<Player<char>>, 2> setup_players();
+    optional<Move<char>> get_human_move(const Player<char>& player);
 };
 
 #endif
