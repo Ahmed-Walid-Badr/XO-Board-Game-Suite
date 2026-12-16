@@ -1,0 +1,40 @@
+#ifndef ULTIMATE_BOARD_H
+#define ULTIMATE_BOARD_H
+
+#include "BoardGame_Framework.h"
+#include <vector>
+
+struct SubBoard {
+    std::vector<std::vector<char>> cells;
+    char winner;
+    bool closed;
+
+    SubBoard() : cells(3, std::vector<char>(3, ' ')), winner(' '), closed(false) {}
+};
+
+class UltimateBoard : public bgf::Board<char> {
+private:
+    std::vector<std::vector<SubBoard>> boards;
+    int active_board_r;
+    int active_board_c;
+
+    bool check_subboard_win(const SubBoard& sb, char sym) const;
+    bool is_subboard_full(const SubBoard& sb) const;
+    bool check_main_board_win(char sym) const;
+    bool are_all_boards_closed() const;
+    void update_active_board_after_move(int next_r, int next_c);
+
+public:
+    UltimateBoard();
+
+
+    bool update_board(const bgf::Move<char>& move) ;
+    bool is_win(bgf::Player<char>* player) ;
+    bool is_draw(bgf::Player<char>* player) ;
+    std::vector<std::vector<char>> get_display_matrix() const ;
+
+    int get_active_board_row() const;
+    int get_active_board_col() const;
+};
+
+#endif // ULTIMATE_BOARD_H
