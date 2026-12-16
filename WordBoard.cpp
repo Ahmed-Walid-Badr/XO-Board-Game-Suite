@@ -55,12 +55,12 @@ bool WordBoard::update_board(const bgf::Move<char>& move) {
     return true;
 }
 
-bool WordBoard::is_win(bgf::Player<char>* player) {
+bool WordBoard::is_win(const bgf::Player<char>& player) const {
     (void)player;
     return has_valid_word();
 }
 
-bool WordBoard::is_draw(bgf::Player<char>* player) {
+bool WordBoard::is_draw(const bgf::Player<char>& player) const {
     (void)player;
     return moves >= 9 && !has_valid_word();
 }

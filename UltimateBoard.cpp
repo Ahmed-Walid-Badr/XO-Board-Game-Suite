@@ -50,7 +50,6 @@ void UltimateBoard::update_active_board_after_move(int next_r, int next_c) {
         active_board_r = next_r;
         active_board_c = next_c;
     } else {
-
         active_board_r = -1;
         active_board_c = -1;
     }
@@ -61,7 +60,6 @@ bool UltimateBoard::update_board(const bgf::Move<char>& move) {
     int gc = move.get_y();
     char sym = move.get_symbol();
 
-
     if (gr < 0 || gr >= 9 || gc < 0 || gc >= 9) {
         return false;
     }
@@ -70,7 +68,6 @@ bool UltimateBoard::update_board(const bgf::Move<char>& move) {
     int bc = gc / 3;
     int lr = gr % 3;
     int lc = gc % 3;
-
 
     if (active_board_r != -1 && active_board_c != -1) {
         if (br != active_board_r || bc != active_board_c) {
@@ -99,11 +96,12 @@ bool UltimateBoard::update_board(const bgf::Move<char>& move) {
     return true;
 }
 
-bool UltimateBoard::is_win(bgf::Player<char>* player) {
-    return check_main_board_win(player->get_symbol());
+bool UltimateBoard::is_win(const bgf::Player<char>& player) const {
+    return check_main_board_win(player.get_symbol());
 }
 
-bool UltimateBoard::is_draw(bgf::Player<char>* player) {
+bool UltimateBoard::is_draw(const bgf::Player<char>& player) const {
+    (void)player;
     if (check_main_board_win('X') || check_main_board_win('O')) {
         return false;
     }

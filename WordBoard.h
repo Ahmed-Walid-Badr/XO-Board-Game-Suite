@@ -2,6 +2,7 @@
 #define WORD_BOARD_H
 
 #include "BoardGame_Framework.h"
+#include <string>
 #include <unordered_set>
 #include <vector>
 
@@ -16,10 +17,10 @@ private:
 
 public:
     WordBoard(const std::string& dict_path = "dic.txt");
-    bool update_board(const bgf::Move<char>& move) ;
-    bool is_win(bgf::Player<char>* player) ;
-    bool is_draw(bgf::Player<char>* player) ;
-    std::vector<std::vector<char>> get_display_matrix() const ;
+    bool update_board(const bgf::Move<char>& move) override;
+    bool is_win(const bgf::Player<char>& player) const override;
+    bool is_draw(const bgf::Player<char>& player) const override;
+    std::vector<std::vector<char>> get_display_matrix() const override;
 };
 
 #endif

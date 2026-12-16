@@ -22,4 +22,4 @@ public:
     std::vector<std::vector<char>> get_display_matrix() const override;
 };
 
-#endif // INFINITY_BOARD_H
+#endif

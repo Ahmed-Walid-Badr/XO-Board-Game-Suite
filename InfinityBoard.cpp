@@ -1,4 +1,4 @@
-#include "InfinityConsoleUI.h"
+#include "InfinityBoard.h"
 
 InfinityBoard::InfinityBoard()
     : bgf::Board<char>(3, 3), grid(3, std::vector<char>(3, ' ')), move_count(0) {}
@@ -12,7 +12,7 @@ bool InfinityBoard::update_board(const bgf::Move<char>& move) {
     }
 
     grid[r][c] = move.get_symbol();
-    move_history.push_back({r, c});
+    move_history.push_back(std::make_pair(r, c));
     move_count++;
 
     if (check_win_for_symbol(move.get_symbol())) {
@@ -28,11 +28,12 @@ bool InfinityBoard::update_board(const bgf::Move<char>& move) {
     return true;
 }
 
-bool InfinityBoard::is_win(bgf::Player<char>* player) {
-    return check_win_for_symbol(player->get_symbol());
+bool InfinityBoard::is_win(const bgf::Player<char>& player) const {
+    return check_win_for_symbol(player.get_symbol());
 }
 
-bool InfinityBoard::is_draw(bgf::Player<char>* player) {
+bool InfinityBoard::is_draw(const bgf::Player<char>& player) const {
+    (void)player;
     return false;
 }
 

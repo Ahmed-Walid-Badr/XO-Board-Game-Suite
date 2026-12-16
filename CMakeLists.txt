@@ -7,9 +7,10 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_executable(XO_Board_Game_Suite
         main.cpp
         FiveByFiveBoard.cpp
-        InfinityConsoleUI.cpp
+        InfinityBoard.cpp
         UltimateBoard.cpp
         WordBoard.cpp
         UltimateBoard.cpp
         main.cpp
+        InfinityBoard.h
 )

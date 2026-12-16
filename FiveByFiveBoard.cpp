@@ -30,14 +30,14 @@ bool FiveByFiveBoard::update_board(const bgf::Move<char>& move) {
     return true;
 }
 
-bool FiveByFiveBoard::is_win(bgf::Player<char>* player) {
+bool FiveByFiveBoard::is_win(const bgf::Player<char>& player) const {
     if (moves < 24) return false;
-    char s = player->get_symbol();
+    char s = player.get_symbol();
     char o = (s == 'X') ? 'O' : 'X';
     return count_three(s) > count_three(o);
 }
 
-bool FiveByFiveBoard::is_draw(bgf::Player<char>* player) {
+bool FiveByFiveBoard::is_draw(const bgf::Player<char>& player) const {
     (void)player;
     return moves >= 24 && count_three('X') == count_three('O');
 }
