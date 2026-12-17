@@ -1,132 +1,141 @@
 #include "UltimateBoard.h"
 
 UltimateBoard::UltimateBoard()
-    : bgf::Board<char>(9, 9),
-      boards(3, std::vector<SubBoard>(3)),
-      active_board_r(-1),
-      active_board_c(-1) {}
-
-bool UltimateBoard::check_subboard_win(const SubBoard& sb, char sym) const {
-    const auto& g = sb.cells;
-    for (int i = 0; i < 3; ++i) {
-        if (g[i][0] == sym && g[i][1] == sym && g[i][2] == sym) return true;
-        if (g[0][i] == sym && g[1][i] == sym && g[2][i] == sym) return true;
+    : bgf::Board<char>(9, 9, ' ') {
+    for (int r = 0; r < 3; ++r) {
+        for (int c = 0; c < 3; ++c) {
+            macro_board[r][c] = ' ';
+        }
     }
-    if (g[0][0] == sym && g[1][1] == sym && g[2][2] == sym) return true;
-    if (g[0][2] == sym && g[1][1] == sym && g[2][0] == sym) return true;
+}
+
+bool UltimateBoard::check_subgrid_win(int sub_r, int sub_c, char sym) const {
+    int base_r = sub_r * 3;
+    int base_c = sub_c * 3;
+    for (int i = 0; i < 3; ++i) {
+        if (board[base_r + i][base_c] == sym &&
+            board[base_r + i][base_c + 1] == sym &&
+            board[base_r + i][base_c + 2] == sym) {
+            return true;
+        }
+        if (board[base_r][base_c + i] == sym &&
+            board[base_r + 1][base_c + i] == sym &&
+            board[base_r + 2][base_c + i] == sym) {
+            return true;
+        }
+    }
+    if (board[base_r][base_c] == sym &&
+        board[base_r + 1][base_c + 1] == sym &&
+        board[base_r + 2][base_c + 2] == sym) {
+        return true;
+    }
+    if (board[base_r][base_c + 2] == sym &&
+        board[base_r + 1][base_c + 1] == sym &&
+        board[base_r + 2][base_c] == sym) {
+        return true;
+    }
     return false;
 }
 
-bool UltimateBoard::is_subboard_full(const SubBoard& sb) const {
+bool UltimateBoard::check_subgrid_full(int sub_r, int sub_c) const {
+    int base_r = sub_r * 3;
+    int base_c = sub_c * 3;
     for (int r = 0; r < 3; ++r) {
         for (int c = 0; c < 3; ++c) {
-            if (sb.cells[r][c] == ' ') return false;
+            if (board[base_r + r][base_c + c] == ' ') return false;
         }
     }
     return true;
 }
 
-bool UltimateBoard::check_main_board_win(char sym) const {
+bool UltimateBoard::check_macro_win(char sym) const {
     for (int i = 0; i < 3; ++i) {
-        if (boards[i][0].winner == sym && boards[i][1].winner == sym && boards[i][2].winner == sym) return true;
-        if (boards[0][i].winner == sym && boards[1][i].winner == sym && boards[2][i].winner == sym) return true;
+        if (macro_board[i][0] == sym && macro_board[i][1] == sym && macro_board[i][2] == sym) return true;
+        if (macro_board[0][i] == sym && macro_board[1][i] == sym && macro_board[2][i] == sym) return true;
     }
-    if (boards[0][0].winner == sym && boards[1][1].winner == sym && boards[2][2].winner == sym) return true;
-    if (boards[0][2].winner == sym && boards[1][1].winner == sym && boards[2][0].winner == sym) return true;
+    if (macro_board[0][0] == sym && macro_board[1][1] == sym && macro_board[2][2] == sym) return true;
+    if (macro_board[0][2] == sym && macro_board[1][1] == sym && macro_board[2][0] == sym) return true;
     return false;
 }
 
-bool UltimateBoard::are_all_boards_closed() const {
-    for (int r = 0; r < 3; ++r) {
-        for (int c = 0; c < 3; ++c) {
-            if (!boards[r][c].closed) return false;
+void UltimateBoard::refresh_macro_state() {
+    for (int sr = 0; sr < 3; ++sr) {
+        for (int sc = 0; sc < 3; ++sc) {
+            if (check_subgrid_win(sr, sc, 'X')) {
+                macro_board[sr][sc] = 'X';
+            } else if (check_subgrid_win(sr, sc, 'O')) {
+                macro_board[sr][sc] = 'O';
+            } else if (check_subgrid_full(sr, sc)) {
+                macro_board[sr][sc] = 'D';
+            } else {
+                macro_board[sr][sc] = ' ';
+            }
         }
-    }
-    return true;
-}
-
-void UltimateBoard::update_active_board_after_move(int next_r, int next_c) {
-    if (next_r >= 0 && next_r < 3 && next_c >= 0 && next_c < 3 && !boards[next_r][next_c].closed) {
-        active_board_r = next_r;
-        active_board_c = next_c;
-    } else {
-        active_board_r = -1;
-        active_board_c = -1;
     }
 }
 
 bool UltimateBoard::update_board(const bgf::Move<char>& move) {
-    int gr = move.get_x();
-    int gc = move.get_y();
+    int r = move.get_x();
+    int c = move.get_y();
     char sym = move.get_symbol();
 
-    if (gr < 0 || gr >= 9 || gc < 0 || gc >= 9) {
+    if (!in_bounds(r, c) || board[r][c] != ' ') {
         return false;
     }
 
-    int br = gr / 3;
-    int bc = gc / 3;
-    int lr = gr % 3;
-    int lc = gc % 3;
-
-    if (active_board_r != -1 && active_board_c != -1) {
-        if (br != active_board_r || bc != active_board_c) {
-            return false;
-        }
-    }
-
-    SubBoard& target = boards[br][bc];
-
-    if (target.closed || target.cells[lr][lc] != ' ') {
+    int sr = r / 3;
+    int sc = c / 3;
+    if (macro_board[sr][sc] != ' ') {
         return false;
     }
 
-    target.cells[lr][lc] = sym;
+    board[r][c] = sym;
+    ++n_moves;
+    refresh_macro_state();
+    return true;
+}
 
-    if (check_subboard_win(target, sym)) {
-        target.winner = sym;
-        target.closed = true;
-    } else if (is_subboard_full(target)) {
-        target.winner = 'D';
-        target.closed = true;
+bool UltimateBoard::undo_move(const bgf::Move<char>& move) {
+    int r = move.get_x();
+    int c = move.get_y();
+
+    if (n_moves <= 0 || !in_bounds(r, c) || board[r][c] == ' ') {
+        return false;
     }
 
-    update_active_board_after_move(lr, lc);
-
+    board[r][c] = ' ';
+    --n_moves;
+    refresh_macro_state();
     return true;
 }
 
 bool UltimateBoard::is_win(const bgf::Player<char>& player) const {
-    return check_main_board_win(player.get_symbol());
+    return check_macro_win(player.get_symbol());
 }
 
 bool UltimateBoard::is_draw(const bgf::Player<char>& player) const {
-    (void)player;
-    if (check_main_board_win('X') || check_main_board_win('O')) {
-        return false;
+    if (check_macro_win('X') || check_macro_win('O')) return false;
+    for (int sr = 0; sr < 3; ++sr) {
+        for (int sc = 0; sc < 3; ++sc) {
+            if (macro_board[sr][sc] == ' ') return false;
+        }
     }
-    return are_all_boards_closed();
+    (void)player;
+    return true;
 }
 
-int UltimateBoard::get_active_board_row() const {
-    return active_board_r;
+std::unique_ptr<bgf::Board<char>> UltimateBoard::clone() const {
+    return std::make_unique<UltimateBoard>(*this);
 }
 
-int UltimateBoard::get_active_board_col() const {
-    return active_board_c;
-}
-
-bool UltimateBoard::undo_move(const bgf::Move<char>& move)
-{
-    
-}
-
-std::unique_ptr<bgf::Board<char>> UltimateBoard::clone() const
-{
-    return make_unique<UltimateBoard> (*this);
-}
-
-std::vector<bgf::Move<char>> UltimateBoard::get_valid_moves(char symbol) const
-{
-
+std::vector<bgf::Move<char>> UltimateBoard::get_valid_moves(char symbol) const {
+    std::vector<bgf::Move<char>> moves;
+    for (int r = 0; r < rows; ++r) {
+        for (int c = 0; c < columns; ++c) {
+            if (board[r][c] == ' ' && macro_board[r / 3][c / 3] == ' ') {
+                moves.emplace_back(r, c, symbol);
+            }
+        }
+    }
+    return moves;
 }

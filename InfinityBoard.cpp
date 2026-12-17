@@ -1,35 +1,66 @@
 #include "InfinityBoard.h"
 
 InfinityBoard::InfinityBoard()
-    : bgf::Board<char>(3, 3), grid(3, std::vector<char>(3, ' ')), move_count(0) {}
+    : bgf::Board<char>(3, 3, ' ') {}
+
+bool InfinityBoard::check_three_in_row(char sym) const {
+    for (int i = 0; i < 3; ++i) {
+        if (board[i][0] == sym && board[i][1] == sym && board[i][2] == sym) return true;
+        if (board[0][i] == sym && board[1][i] == sym && board[2][i] == sym) return true;
+    }
+    if (board[0][0] == sym && board[1][1] == sym && board[2][2] == sym) return true;
+    if (board[0][2] == sym && board[1][1] == sym && board[2][0] == sym) return true;
+    return false;
+}
+
+void InfinityBoard::remove_oldest_move() {
+    if (move_history.empty()) return;
+    auto oldest = move_history.front();
+    move_history.pop_front();
+    if (in_bounds(oldest.first, oldest.second)) {
+        board[oldest.first][oldest.second] = ' ';
+    }
+}
 
 bool InfinityBoard::update_board(const bgf::Move<char>& move) {
     int r = move.get_x();
     int c = move.get_y();
+    char sym = move.get_symbol();
 
-    if (r < 0 || r >= 3 || c < 0 || c >= 3 || grid[r][c] != ' ') {
+    if (!in_bounds(r, c) || board[r][c] != ' ') {
         return false;
     }
 
-    grid[r][c] = move.get_symbol();
-    move_history.push_back(std::make_pair(r, c));
-    move_count++;
+    board[r][c] = sym;
+    move_history.push_back({r, c});
+    ++n_moves;
 
-    if (check_win_for_symbol(move.get_symbol())) {
-        return true;
+    if (n_moves % 3 == 0) {
+        remove_oldest_move();
+    }
+    return true;
+}
+
+bool InfinityBoard::undo_move(const bgf::Move<char>& move) {
+    int r = move.get_x();
+    int c = move.get_y();
+
+    if (n_moves <= 0 || !in_bounds(r, c) || move_history.empty()) {
+        return false;
     }
 
-    if (move_history.size() > 6) {
-        std::pair<int, int> oldest_pos = move_history.front();
-        move_history.pop_front();
-        grid[oldest_pos.first][oldest_pos.second] = ' ';
+    if (move_history.back().first != r || move_history.back().second != c) {
+        return false;
     }
 
+    board[r][c] = ' ';
+    move_history.pop_back();
+    --n_moves;
     return true;
 }
 
 bool InfinityBoard::is_win(const bgf::Player<char>& player) const {
-    return check_win_for_symbol(player.get_symbol());
+    return check_three_in_row(player.get_symbol());
 }
 
 bool InfinityBoard::is_draw(const bgf::Player<char>& player) const {
@@ -37,17 +68,18 @@ bool InfinityBoard::is_draw(const bgf::Player<char>& player) const {
     return false;
 }
 
-bool InfinityBoard::check_win_for_symbol(char sym) const {
-    for (int i = 0; i < 3; ++i) {
-        if (grid[i][0] == sym && grid[i][1] == sym && grid[i][2] == sym) return true;
-        if (grid[0][i] == sym && grid[1][i] == sym && grid[2][i] == sym) return true;
-    }
-    if (grid[0][0] == sym && grid[1][1] == sym && grid[2][2] == sym) return true;
-    if (grid[0][2] == sym && grid[1][1] == sym && grid[2][0] == sym) return true;
-
-    return false;
+std::unique_ptr<bgf::Board<char>> InfinityBoard::clone() const {
+    return std::make_unique<InfinityBoard>(*this);
 }
 
-std::vector<std::vector<char>> InfinityBoard::get_display_matrix() const {
-    return grid;
+std::vector<bgf::Move<char>> InfinityBoard::get_valid_moves(char symbol) const {
+    std::vector<bgf::Move<char>> moves;
+    for (int r = 0; r < rows; ++r) {
+        for (int c = 0; c < columns; ++c) {
+            if (board[r][c] == ' ') {
+                moves.emplace_back(r, c, symbol);
+            }
+        }
+    }
+    return moves;
 }
