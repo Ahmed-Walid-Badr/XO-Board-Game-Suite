@@ -1,11 +1,9 @@
 #include "WordBoard.h"
-#include <algorithm>
 #include <cctype>
 #include <fstream>
-#include <string>
 
 WordBoard::WordBoard(const std::string& dict_path)
-    : bgf::Board<char>(3, 3), grid(3, std::vector<char>(3, ' ')), moves(0) {
+    : bgf::Board<char>(3, 3, ' ') {
     load_dict(dict_path);
 }
 
@@ -30,28 +28,42 @@ bool WordBoard::has_valid_word() const {
     };
 
     for (int i = 0; i < 3; ++i) {
-        if (check_line(grid[i][0], grid[i][1], grid[i][2])) return true;
-        if (check_line(grid[0][i], grid[1][i], grid[2][i])) return true;
+        if (check_line(board[i][0], board[i][1], board[i][2])) return true;
+        if (check_line(board[0][i], board[1][i], board[2][i])) return true;
     }
-    if (check_line(grid[0][0], grid[1][1], grid[2][2])) return true;
-    if (check_line(grid[0][2], grid[1][1], grid[2][0])) return true;
+    if (check_line(board[0][0], board[1][1], board[2][2])) return true;
+    if (check_line(board[0][2], board[1][1], board[2][0])) return true;
 
     return false;
 }
 
 bool WordBoard::update_board(const bgf::Move<char>& move) {
-    int r = move.get_x(), c = move.get_y();
+    int r = move.get_x();
+    int c = move.get_y();
     char ch = static_cast<char>(std::toupper(static_cast<unsigned char>(move.get_symbol())));
 
-    if (r < 0 || r >= 3 || c < 0 || c >= 3 || grid[r][c] != ' ') {
+    if (!in_bounds(r, c) || board[r][c] != ' ') {
         return false;
     }
     if (!std::isalpha(static_cast<unsigned char>(ch))) {
         return false;
     }
 
-    grid[r][c] = ch;
-    ++moves;
+    board[r][c] = ch;
+    ++n_moves;
+    return true;
+}
+
+bool WordBoard::undo_move(const bgf::Move<char>& move) {
+    int r = move.get_x();
+    int c = move.get_y();
+
+    if (n_moves <= 0 || !in_bounds(r, c) || board[r][c] == ' ') {
+        return false;
+    }
+
+    board[r][c] = ' ';
+    --n_moves;
     return true;
 }
 
@@ -62,9 +74,25 @@ bool WordBoard::is_win(const bgf::Player<char>& player) const {
 
 bool WordBoard::is_draw(const bgf::Player<char>& player) const {
     (void)player;
-    return moves >= 9 && !has_valid_word();
+    return n_moves >= 9 && !has_valid_word();
 }
 
-std::vector<std::vector<char>> WordBoard::get_display_matrix() const {
-    return grid;
+std::unique_ptr<bgf::Board<char>> WordBoard::clone() const {
+    return std::make_unique<WordBoard>(*this);
+}
+
+std::vector<bgf::Move<char>> WordBoard::get_valid_moves(char symbol) const {
+    std::vector<bgf::Move<char>> moves;
+    char ch = static_cast<char>(std::toupper(static_cast<unsigned char>(symbol)));
+    if (!std::isalpha(static_cast<unsigned char>(ch))) {
+        ch = 'A';
+    }
+    for (int r = 0; r < rows; ++r) {
+        for (int c = 0; c < columns; ++c) {
+            if (board[r][c] == ' ') {
+                moves.emplace_back(r, c, ch);
+            }
+        }
+    }
+    return moves;
 }
