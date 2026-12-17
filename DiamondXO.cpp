@@ -37,6 +37,28 @@ bool DiamondBoard::update_board(const bgf::Move<char>& move)
     return true ;
 }
 
+bool DiamondBoard::undo_move(const bgf::Move<char>& move) {
+    int x = move.get_x();
+    int y = move.get_y();
+
+    if (! is_valid_cell ( x , y) || board[x][y] == BLANK) {
+        return false;
+    }
+
+    board[x][y] = BLANK;
+    --n_moves;
+    return true;
+}
+
+
+std::unique_ptr<bgf::Board<char>> DiamondBoard::clone() const {
+    return std::make_unique<DiamondBoard>(*this);
+}
+
+
+// //
+
+
 
 bool DiamondBoard::check_winning_cond_(char symbol) const
 {
@@ -73,6 +95,7 @@ bool DiamondBoard::check_winning_cond_(char symbol) const
             }
         }
     }
+    return false;
 }
 
 bool DiamondBoard::is_win(const bgf::Player<char>& player) const

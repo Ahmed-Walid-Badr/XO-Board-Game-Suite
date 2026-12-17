@@ -2,12 +2,12 @@
 
 #include "BoardGame_Framework.h"
 
-class XOBoard : public bgf::Board<char> {
+class MisereBoard : public bgf::Board<char> {
 private:
     static constexpr char BLANK = ' ';
 
 public:
-    XOBoard();
+    MisereBoard();
 
     bool update_board(const bgf::Move<char>& move) override;
     bool undo_move(const bgf::Move<char>& move) override;

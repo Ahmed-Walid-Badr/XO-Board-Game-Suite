@@ -108,24 +108,25 @@ bool UltimateBoard::is_draw(const bgf::Player<char>& player) const {
     return are_all_boards_closed();
 }
 
-std::vector<std::vector<char>> UltimateBoard::get_display_matrix() const {
-    std::vector<std::vector<char>> matrix(9, std::vector<char>(9, ' '));
-    for (int br = 0; br < 3; ++br) {
-        for (int bc = 0; bc < 3; ++bc) {
-            for (int lr = 0; lr < 3; ++lr) {
-                for (int lc = 0; lc < 3; ++lc) {
-                    matrix[br * 3 + lr][bc * 3 + lc] = boards[br][bc].cells[lr][lc];
-                }
-            }
-        }
-    }
-    return matrix;
-}
-
 int UltimateBoard::get_active_board_row() const {
     return active_board_r;
 }
 
 int UltimateBoard::get_active_board_col() const {
     return active_board_c;
+}
+
+bool UltimateBoard::undo_move(const bgf::Move<char>& move)
+{
+    
+}
+
+std::unique_ptr<bgf::Board<char>> UltimateBoard::clone() const
+{
+    return make_unique<UltimateBoard> (*this);
+}
+
+std::vector<bgf::Move<char>> UltimateBoard::get_valid_moves(char symbol) const
+{
+
 }

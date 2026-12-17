@@ -102,11 +102,11 @@ int main ()
                break;
             }
 
-            // case 6:
-            // {
-            //    play_game<DiamondBoard> (7, 7, 'X', 'O');
-            //    break;
-            // }
+            case 6:
+            {
+               play_game<DiamondBoard> (7, 7, 'X', 'O');
+               break;
+            }
 
             case 7:
             {

@@ -54,9 +54,7 @@ bool PyramidBoard::is_win(const Player<char>& player) const
 
 bool PyramidBoard::is_draw(const Player<char>& player) const
 {
-    char symbol = player.get_symbol();
-
-    if (n_moves >= 9) return true;
+    if (n_moves >= 9 && !is_win(player)) return true;
     else return false;
 }
 

@@ -3,11 +3,11 @@
 
 // ==================== XOBoard ====================
 
-XOBoard::XOBoard()
+MisereBoard::MisereBoard()
     : bgf::Board<char>(3, 3, BLANK) {
 }
 
-bool XOBoard::update_board(const bgf::Move<char>& move) {
+bool MisereBoard::update_board(const bgf::Move<char>& move) {
     int x = move.get_x();
     int y = move.get_y();
     char sym = move.get_symbol();
@@ -21,7 +21,7 @@ bool XOBoard::update_board(const bgf::Move<char>& move) {
     return true;
 }
 
-bool XOBoard::undo_move(const bgf::Move<char>& move) {
+bool MisereBoard::undo_move(const bgf::Move<char>& move) {
     int x = move.get_x();
     int y = move.get_y();
 
@@ -36,12 +36,12 @@ bool XOBoard::undo_move(const bgf::Move<char>& move) {
 
 // =========================== Logic XO ===========================
 
-bool XOBoard::is_win(const bgf::Player<char>& player) const
+bool MisereBoard::is_win(const bgf::Player<char>& player) const
 {
     return false ;
 }
 
-bool XOBoard::is_lose(const bgf::Player<char>& player) const {
+bool MisereBoard::is_lose(const bgf::Player<char>& player) const {
     char s = player.get_symbol();
 
     for (int i = 0; i < 3; ++i) {
@@ -55,15 +55,15 @@ bool XOBoard::is_lose(const bgf::Player<char>& player) const {
         (board[0][2] == s && board[1][1] == s && board[2][0] == s);
 }
 
-bool XOBoard::is_draw(const bgf::Player<char>& player) const {
+bool MisereBoard::is_draw(const bgf::Player<char>& player) const {
     return n_moves == 9 ;
 }
 
-std::unique_ptr<bgf::Board<char>> XOBoard::clone() const {
-    return std::make_unique<XOBoard>(*this);
+std::unique_ptr<bgf::Board<char>> MisereBoard::clone() const {
+    return std::make_unique<MisereBoard>(*this);
 }
 
-std::vector<bgf::Move<char>> XOBoard::get_valid_moves(char symbol) const {
+std::vector<bgf::Move<char>> MisereBoard::get_valid_moves(char symbol) const {
     std::vector<bgf::Move<char>> moves;
     moves.reserve(9 - n_moves);
 
