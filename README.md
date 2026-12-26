@@ -18,8 +18,12 @@
 * **Adding the StandardConsoleUI class defination only in StandardConsoleUI.h file | v1.0.0 | 12/12/2026**
 
 ### MinMaxPlayer
+* **Building the choose_move( ) method - "AI tools used mainly here"| v1.0.1 | 12/13/2026**
 * **Building the Class with alphabeta minmaxing & evaluate - "AI tools used mainly here"| v1.0.0 | 12/13/2026**
 
 ### Menu
-* **Adding the main menu for SteamOX | v1.0.0 | 12/13/2026**
+* **Adding the main menu for SteamOX including the overloading of play_game & its two templates| v1.0.0 | 12/13/2026**
+
+### Graphical User Interface (GUI)
+* **Implementation using claude & minor UI/UX tweaks 12/17/2026**
 
